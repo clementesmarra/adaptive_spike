@@ -24,7 +24,7 @@ The implementation follows the simplified kinetic/backreaction framework discuss
 - A normalized axion density profile, `n(x, t)`.
 - The **generated (excess)** photon occupations, `f_out(x, t)` and `f_in(x, t)`, for outgoing and incoming rays. The prescribed background photon occupation `f0` is treated separately.
 
-The radial coordinate is dimensionless, $x=r/R_t$, with $R_t=4GM_{\rm BH}/c^2$ in the notebook's benchmark setup. Time is also dimensionless: $t_{\rm physical}=t\,R_t/c$.
+The radial coordinate is dimensionless, $x=r/R_t$, with $R_t=4GM_{\rm BH}/c^2$ in the notebook's benchmark setup. Time is also dimensionless: $t_{\rm physical}=tR_t/c$.
 
 Along a photon ray, the implemented amplification equation is
 
@@ -83,7 +83,7 @@ Then run its cells from top to bottom. In the **Parameters** cell, the main user
 | Parameter | Meaning |
 | --- | --- |
 | `g_agamma` | Axion–photon coupling in $\text{GeV}^{-1}$. |
-| `m_a` | Axion mass in eV. |
+| `m_a` | Axion mass in $\text{eV}$. |
 | `rho0`, `gamma0`, `MBH_msun`, `Rsp_pc` | Benchmark spike/black-hole parameters. |
 | `f0` | Background photon occupation. |
 | `rmax`, `dx` | Maximum dimensionless radius and radial grid spacing. |
