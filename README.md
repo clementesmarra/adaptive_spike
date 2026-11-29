@@ -17,33 +17,30 @@ The code supplied here focuses on **coupled axion-density and photon evolution a
 
 ## Physical model
 
-Stimulated axion decay, \(a \rightarrow \gamma\gamma\), can amplify photons traveling through a sufficiently dense axion population. As photons accumulate, they enhance subsequent decays. In a dark matter spike, this amplification competes with depletion of the axion population that drives it.
+Stimulated axion decay, $a \rightarrow \gamma\gamma$, can amplify photons traveling through a sufficiently dense axion population. As photons accumulate, they enhance subsequent decays. In a dark matter spike, this amplification competes with depletion of the axion population that drives it.
 
 The implementation follows the simplified kinetic/backreaction framework discussed in **Section 6** of the manuscript. It evolves:
 
 - A normalized axion density profile, `n(x, t)`.
 - The **generated (excess)** photon occupations, `f_out(x, t)` and `f_in(x, t)`, for outgoing and incoming rays. The prescribed background photon occupation `f0` is treated separately.
 
-The radial coordinate is dimensionless, \(x=r/R_t\), with \(R_t=4GM_{\rm BH}/c^2\) in the notebook's benchmark setup. Time is also dimensionless: \(t_{\rm physical}=t\,R_t/c\).
+The radial coordinate is dimensionless, $x=r/R_t$, with $R_t=4GM_{\rm BH}/c^2$ in the notebook's benchmark setup. Time is also dimensionless: $t_{\rm physical}=t\,R_t/c$.
 
 Along a photon ray, the implemented amplification equation is
 
-$$
-\frac{d f_\sigma}{ds}=\Gamma(x(s),t(s))\,[1+2f_0+f_\sigma],
-\qquad
-\Gamma(x,t)=G_{\rm Enh0}\,n(x,t)\sqrt{x},
+$$ \frac{d f_\sigma}{ds}=\Gamma(x(s),t(s))[1+2f_0+f_\sigma],\qquad \Gamma(x,t)=G_{\rm Enh0}n(x,t)\sqrt{x},
 $$
 
 where `GEnh0_adim` is the dimensionless gain coefficient calculated in the notebook. The corresponding density depletion is
 
 $$
-\frac{\partial n}{\partial t}=-\frac{R_t}{c}\,\Gamma_a\,n\left[
+\frac{\partial n}{\partial t}=-\frac{R_t}{c}\Gamma_a n\left[
 1+2f_0+\frac{f_{\rm out}}{2\pi x^2}
-+\frac{4\pi-1/x^2}{2\pi}\,f_{\rm in}
++\frac{4\pi-1/x^2}{2\pi} f_{\rm in}
 \right].
 $$
 
-To represent a grazing trajectory, the solver unfolds the incoming and outgoing portions of the ray onto a single path coordinate, meeting at the inner boundary \(x=1\). It imposes zero **generated** incoming photons at the outer boundary.
+To represent a grazing trajectory, the solver unfolds the incoming and outgoing portions of the ray onto a single path coordinate, meeting at the inner boundary $x=1$. It imposes zero **generated** incoming photons at the outer boundary.
 
 ### Numerical approach
 
@@ -85,7 +82,7 @@ Then run its cells from top to bottom. In the **Parameters** cell, the main user
 
 | Parameter | Meaning |
 | --- | --- |
-| `g_agamma` | Axion–photon coupling in GeV\(^{-1}\). |
+| `g_agamma` | Axion–photon coupling in $\text{GeV}^{-1}$. |
 | `m_a` | Axion mass in eV. |
 | `rho0`, `gamma0`, `MBH_msun`, `Rsp_pc` | Benchmark spike/black-hole parameters. |
 | `f0` | Background photon occupation. |
